@@ -167,9 +167,8 @@
         </select>
 
         <label for="date">Fecha que prefieres</label>
-        <select id="date" required>
-          <option value="">Cargando fechas disponibles...</option>
-        </select>
+        <input id="date" type="text" required
+          onfocus="this.type='date'" onblur="if (!this.value) this.type='text'">
 
         <label for="time">Hora que prefieres</label>
         <input id="time" type="text" required
@@ -186,42 +185,8 @@
   </main>
 
   <script>
-    const dateSelect = document.getElementById("date");
-
-    fetch("disponibilidad.json", { cache: "no-store" })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("No se pudo cargar la disponibilidad");
-        }
-        return response.json();
-      })
-      .then((dates) => {
-        dateSelect.replaceChildren();
-
-        const placeholder = document.createElement("option");
-        placeholder.value = "";
-        placeholder.textContent = dates.length
-          ? "Selecciona una fecha"
-          : "No hay fechas disponibles";
-        dateSelect.append(placeholder);
-
-        dates.forEach((date) => {
-          const option = document.createElement("option");
-          option.value = date;
-          option.textContent = new Date(`${date}T12:00:00`).toLocaleDateString(
-            "es-CO",
-            { weekday: "long", day: "numeric", month: "long", year: "numeric" }
-          );
-          dateSelect.append(option);
-        });
-      })
-      .catch(() => {
-        dateSelect.replaceChildren();
-        const option = document.createElement("option");
-        option.value = "";
-        option.textContent = "No se pudo cargar la disponibilidad";
-        dateSelect.append(option);
-      });
+    const dateInput = document.getElementById("date");
+    dateInput.min = new Date().toLocaleDateString("en-CA");
 
     document.getElementById("booking").addEventListener("submit", (event) => {
       event.preventDefault();
