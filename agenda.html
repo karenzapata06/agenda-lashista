@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda tu cita</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8edf5;
+      color: #352730;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    main {
+      width: min(100%, 560px);
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 24px;
+      box-shadow: 0 12px 40px rgba(89, 52, 76, 0.16);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 7vw, 3rem);
+      color: #7d315f;
+    }
+
+    p {
+      line-height: 1.5;
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #d8bdcc;
+      border-radius: 12px;
+      background: #fff;
+      color: #352730;
+      font: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 3px solid rgba(125, 49, 95, 0.18);
+      border-color: #7d315f;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 20px;
+      background: #25d366;
+      color: #ffffff;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1ebe5d;
+    }
+
+    .notice {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fff6fb;
+      color: #6f4d61;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Agenda tu cita</h1>
+    <p>Completa tus datos y se abrirá WhatsApp con tu solicitud lista para enviar.</p>
+    <p class="notice">Tu cita queda pendiente hasta que se confirme la disponibilidad.</p>
+
+    <form id="formulario-cita">
+      <label>
+        Nombre y apellido
+        <input name="nombre" autocomplete="name" required>
+      </label>
+
+      <label>
+        Tu WhatsApp
+        <input name="telefono" type="tel" autocomplete="tel" placeholder="+57 300 000 0000" required>
+      </label>
+
+      <label>
+        Servicio
+        <select name="servicio" required>
+          <option value="">Selecciona un servicio</option>
+          <option>Extensión clásica</option>
+          <option>Volumen híbrido</option>
+          <option>Volumen ruso</option>
+          <option>Retoque</option>
+          <option>Otro</option>
+        </select>
+      </label>
+
+      <label>
+        Fecha solicitada
+        <input name="fecha" type="date" required>
+      </label>
+
+      <label>
+        Hora solicitada
+        <input name="hora" type="time" required>
+      </label>
+
+      <label>
+        Comentarios
+        <textarea name="comentarios" rows="3" placeholder="Cuéntame si tienes alguna preferencia"></textarea>
+      </label>
+
+      <button type="submit">Enviar solicitud por WhatsApp</button>
+    </form>
+  </main>
+
+  <script>
+    const formulario = document.querySelector("#formulario-cita");
+    const campoFecha = formulario.elements.fecha;
+
+    campoFecha.min = new Date().toLocaleDateString("en-CA");
+
+    formulario.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const datos = new FormData(formulario);
+      const mensaje = [
+        "Hola, quiero solicitar una cita:",
+        "",
+        `Nombre: ${datos.get("nombre")}`,
+        `WhatsApp: ${datos.get("telefono")}`,
+        `Servicio: ${datos.get("servicio")}`,
+        `Fecha: ${datos.get("fecha")}`,
+        `Hora: ${datos.get("hora")}`,
+        `Comentarios: ${datos.get("comentarios") || "Ninguno"}`,
+        "",
+        "¿Tienes disponibilidad?"
+      ].join("\n");
+
+      const enlace = `https://wa.me/573008351004?text=${encodeURIComponent(mensaje)}`;
+      window.open(enlace, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
