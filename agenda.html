@@ -2,19 +2,16 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATHENEA | Karen Lashes</title>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ATHENEA | Karen Lashes">
-  <meta property="og:description" content="Un momento para ti. Elige tu servicio y solicita tu cita por WhatsApp.">
-  <meta property="og:url" content="https://karenzapata06.github.io/agenda-lashista/">
-  <meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATHENEA | Agenda tu cita</title>
   <style>
     :root {
-      color-scheme: light;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4eaf5;
-      color: #352730;
+      --rose: #b9a9c9;
+      --ink: #17151a;
+      --pale: #f4efe7;
+      --line: #d8d2dc;
+      --silver: #b8b8c0;
+      --lilac: #c9bdd8;
     }
 
     * {
@@ -22,259 +19,181 @@
     }
 
     body {
-      min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(214, 170, 218, 0.55), transparent 33%),
-        radial-gradient(circle at 85% 80%, rgba(174, 127, 180, 0.38), transparent 32%),
-        linear-gradient(135deg, #fff8fd, #edd9ef);
+      background: linear-gradient(135deg, #f8f5ef, #eee8df 58%, #f0edf3);
+      font-family: Arial, sans-serif;
+      color: var(--ink);
     }
 
     main {
-      width: min(100%, 620px);
-      background: rgba(255, 255, 255, 0.94);
-      padding: clamp(24px, 6vw, 42px);
-      border: 1px solid rgba(128, 78, 132, 0.14);
-      border-radius: 28px;
-      box-shadow: 0 18px 55px rgba(89, 52, 76, 0.18);
+      max-width: 560px;
+      margin: 28px auto;
+      padding: 18px;
     }
 
-    h1 {
-      margin: 0;
+    .card {
+      background: linear-gradient(160deg, #fffefa, #f8f4ed 72%, #f5f1f8);
+      border: 1px solid var(--silver);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 12px 35px #5a536018;
+    }
+
+    header {
       text-align: center;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.6rem, 10vw, 4.6rem);
-      letter-spacing: 0.14em;
-      color: #6d3a70;
-    }
-
-    p {
-      line-height: 1.5;
+      margin-bottom: 24px;
     }
 
     .brand {
-      margin: 4px 0 26px;
-      text-align: center;
-      color: #9b6b9d;
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
+      margin: 4px;
+      font-family: Georgia, serif;
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: 6px;
+      color: #17151a;
     }
 
     .intro {
-      margin: 0;
-      text-align: center;
-      color: #5d4857;
-      font-size: 1.05rem;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #514b53;
     }
 
-    .services {
-      margin-top: 28px;
-      padding: 22px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #fbf3fc, #f4e7f6);
+    h2 {
+      margin: 24px 0 12px;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: normal;
+      color: #17151a;
     }
 
-    .services h2,
-    .form-title {
-      margin: 0 0 16px;
-      color: #6d3a70;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.45rem;
-      text-align: center;
-    }
-
-    .services h3 {
-      margin: 22px 0 10px;
-      color: #815083;
-      font-size: 1rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .price-list {
-      display: grid;
-      gap: 9px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .price-list li {
+    .service {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(109, 58, 112, 0.12);
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #e5dfe5;
+      font-size: 14px;
+      color: #242127;
     }
 
-    .price-list strong {
-      color: #6d3a70;
+    .price {
+      color: #756486;
+      font-weight: bold;
       white-space: nowrap;
     }
 
-    form {
-      display: grid;
-      gap: 18px;
-      margin-top: 28px;
-    }
-
     label {
-      display: grid;
-      gap: 8px;
-      font-weight: 700;
+      display: block;
+      margin: 15px 0 7px;
+      font-size: 13px;
+      font-weight: bold;
     }
 
-    input,
     select,
-    textarea {
+    input {
       width: 100%;
-      padding: 13px 14px;
-      border: 1px solid #d8bdcc;
+      padding: 13px;
+      border: 1px solid #c9c3cc;
       border-radius: 12px;
-      background: #fff;
-      color: #352730;
-      font: inherit;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: 3px solid rgba(125, 49, 95, 0.18);
-      border-color: #7d315f;
+      background: #fffdfa;
+      color: #17151a;
+      font-size: 15px;
     }
 
     button {
-      border: 0;
-      border-radius: 999px;
-      padding: 15px 20px;
-      background: #a96dae;
-      color: #ffffff;
-      font: inherit;
-      font-weight: 800;
-      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #aaa2b3;
+      border-radius: 14px;
+      background: linear-gradient(100deg, #c9bdd8, #b9b9c2);
+      color: #17151a;
+      font-size: 15px;
+      font-weight: bold;
     }
 
-    button:hover {
-      background: #915096;
-    }
-
-    .notice {
-      margin: 0;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #f8eff9;
-      color: #6f4d61;
-      font-size: 0.92rem;
+    .note {
+      margin-top: 16px;
+      color: #625b66;
+      font-size: 12px;
+      line-height: 1.5;
       text-align: center;
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>ATHENEA</h1>
-    <p class="brand">Karen Lashes</p>
-    <p class="intro">Un momento para ti. Elige tu servicio y solicita tu cita por WhatsApp.</p>
+    <div class="card">
+      <header>
+        <div class="brand">ATHENEA</div>
+        <div style="width:76px;height:1px;background:linear-gradient(90deg,transparent,#aaa5b1,transparent);margin:12px auto 16px"></div>
+        <p class="intro">Un momento para ti. Elige tu servicio y solicita tu cita por WhatsApp.</p>
+      </header>
 
-    <section class="services" aria-labelledby="servicios">
-      <h2 id="servicios">Extensiones de pestañas</h2>
-      <ul class="price-list">
-        <li><span>Clásicas</span><strong>$55.000</strong></li>
-        <li><span>Aura</span><strong>$65.000</strong></li>
-        <li><span>Diva 2D</span><strong>$65.000</strong></li>
-        <li><span>Egipcio 3D</span><strong>$70.000</strong></li>
-        <li><span>Glam 4D</span><strong>$75.000</strong></li>
-        <li><span>Ingles 5D</span><strong>$80.000</strong></li>
-        <li><span>Megan 6D</span><strong>$90.000</strong></li>
-        <li><span>Lifting de pestañas</span><strong>$50.000</strong></li>
-      </ul>
+      <h2>Extensiones de pestañas</h2>
+      <div class="service"><span>Clásicas</span><span class="price">$75.000</span></div>
+      <div class="service"><span>Efecto Aura</span><span class="price">$80.000</span></div>
+      <div class="service"><span>2D</span><span class="price">$80.000</span></div>
+      <div class="service"><span>3D</span><span class="price">$85.000</span></div>
+      <div class="service"><span>4D</span><span class="price">$90.000</span></div>
+      <div class="service"><span>5D</span><span class="price">$95.000</span></div>
+      <div class="service"><span>6D</span><span class="price">$100.000</span></div>
 
-      <h3>Otros servicios</h3>
-      <ul class="price-list">
-        <li><span>Laminado de cejas</span><strong>$50.000</strong></li>
-        <li><span>Diseño y tinte cejas</span><strong>$25.000</strong></li>
-        <li><span>Depilación cejas</span><strong>$10.000</strong></li>
-        <li><span>Epilación cejas con cera</span><strong>$15.000</strong></li>
-      </ul>
-    </section>
+      <h2>Otros servicios</h2>
+      <div class="service"><span>Lifting de pestañas</span><span class="price">$60.000</span></div>
+      <div class="service"><span>Laminado de cejas</span><span class="price">$60.000</span></div>
 
-    <form id="formulario-cita">
-      <h2 class="form-title">Solicita tu cita</h2>
-      <label>
-        Servicio
-        <select name="servicio" required>
-          <option value="">SELECCIONA TU SERVICIO</option>
-          <option>Clásicas - $55.000</option>
-          <option>Aura - $65.000</option>
-          <option>Diva 2D - $65.000</option>
-          <option>Egipcio 3D - $70.000</option>
-          <option>Glam 4D - $75.000</option>
-          <option>Ingles 5D - $80.000</option>
-          <option>Megan 6D - $90.000</option>
-          <option>Lifting de pestañas - $50.000</option>
-          <option>Laminado de cejas - $50.000</option>
-          <option>Diseño y tinte cejas - $25.000</option>
-          <option>Depilación cejas - $10.000</option>
-          <option>Epilación cejas con cera - $15.000</option>
+      <h2>Solicita tu cita</h2>
+      <form id="booking">
+        <label for="service">Servicio</label>
+        <select id="service" required>
+          <option value="">Selecciona tu servicio</option>
+          <option>Clásicas — $75.000</option>
+          <option>Efecto Aura — $80.000</option>
+          <option>2D — $80.000</option>
+          <option>3D — $85.000</option>
+          <option>4D — $90.000</option>
+          <option>5D — $95.000</option>
+          <option>6D — $100.000</option>
+          <option>Lifting de pestañas — $60.000</option>
+          <option>Laminado de cejas — $60.000</option>
         </select>
-      </label>
 
-      <label>
-        FECHA QUE PREFIERES 📅
-        <input name="fecha" type="text" required
-          onfocus="this.type='date'" onblur="if (!this.value) this.type='text'">
-      </label>
+        <label for="date">Fecha que prefieres</label>
+        <input id="date" type="date" required>
 
-      <label>
-        HORA QUE PREFIERES 🕒
-        <input name="hora" type="text" required
-          onfocus="this.type='time'" onblur="if (!this.value) this.type='text'">
-      </label>
+        <label for="time">Hora que prefieres</label>
+        <input id="time" type="time" required>
 
-      <label>
-        Tu nombre
-        <input name="nombre" autocomplete="name" placeholder="TU NOMBRE" required>
-      </label>
+        <label for="name">Tu nombre</label>
+        <input id="name" type="text" placeholder="Escribe tu nombre" required>
 
-      <label>
-        Comentarios / abono
-        <textarea name="comentarios" rows="3"
-          placeholder="La cita se agenda con abono. Indica aquí cualquier detalle."></textarea>
-      </label>
+        <button type="submit">Solicitar cita por WhatsApp</button>
+      </form>
 
-      <button type="submit">SOLICITAR CITA POR WHATSAPP</button>
-      <p class="notice">Tu solicitud se enviará a ATHENEA por WhatsApp. La cita queda pendiente por confirmación.</p>
-    </form>
+      <p class="note">Tu solicitud se enviará a ATHENEA por WhatsApp. La cita queda pendiente de confirmación.</p>
+    </div>
   </main>
 
   <script>
-    const formulario = document.querySelector("#formulario-cita");
-    const campoFecha = formulario.elements.fecha;
-
-    campoFecha.min = new Date().toLocaleDateString("en-CA");
-
-    formulario.addEventListener("submit", (event) => {
+    document.getElementById("booking").addEventListener("submit", (event) => {
       event.preventDefault();
 
-      const datos = new FormData(formulario);
-      const mensaje = [
-        "Hola, quiero solicitar una cita:",
-        "",
-        `Nombre: ${datos.get("nombre")}`,
-        `Servicio: ${datos.get("servicio")}`,
-        `Fecha: ${datos.get("fecha")}`,
-        `Hora: ${datos.get("hora")}`,
-        `Comentarios: ${datos.get("comentarios") || "Ninguno"}`,
-        "",
-        "¿Tienes disponibilidad?"
+      const service = document.getElementById("service").value;
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const name = document.getElementById("name").value;
+      const message = [
+        `Hola, ATHENEA. Soy ${name} y deseo solicitar una cita.`,
+        `Servicio: ${service}`,
+        `Fecha: ${date}`,
+        `Hora preferida: ${time}`,
+        "¿Me confirman disponibilidad, por favor?"
       ].join("\n");
 
-      const enlace = `https://wa.me/573008351004?text=${encodeURIComponent(mensaje)}`;
-      window.location.href = enlace;
+      window.location.href =
+        `https://wa.me/573008351004?text=${encodeURIComponent(message)}`;
     });
   </script>
 </body>
