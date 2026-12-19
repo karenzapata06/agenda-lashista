@@ -192,9 +192,16 @@
       event.preventDefault();
 
       const service = document.getElementById("service").value;
-      const date = document.getElementById("date").value;
-      const time = document.getElementById("time").value;
+      const dateValue = document.getElementById("date").value;
+      const timeValue = document.getElementById("time").value;
       const name = document.getElementById("name").value;
+      const [year, month, day] = dateValue.split("-");
+      const date = `${day}/${month}/${year}`;
+      const [hourValue, minute] = timeValue.split(":");
+      const hour = Number(hourValue);
+      const period = hour >= 12 ? "p.m." : "a.m.";
+      const hour12 = hour % 12 || 12;
+      const time = `${hour12}:${minute} ${period}`;
       const message = [
         `Hola, ATHENEA. Soy ${name} y deseo solicitar una cita.`,
         `Servicio: ${service}`,
