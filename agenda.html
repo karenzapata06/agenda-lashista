@@ -101,7 +101,7 @@
 <body>
   <main>
     <h1>Agenda tu cita</h1>
-    <p>Completa tus datos y se abrirá WhatsApp con tu solicitud lista para enviar.</p>
+    <p>Completa tus datos. Se abrirá WhatsApp con tu solicitud lista; pulsa el botón Enviar de WhatsApp para completar.</p>
     <p class="notice">Tu cita queda pendiente hasta que se confirme la disponibilidad.</p>
 
     <form id="formulario-cita">
@@ -170,7 +170,7 @@
       ].join("\n");
 
       const enlace = `https://wa.me/573008351004?text=${encodeURIComponent(mensaje)}`;
-      window.open(enlace, "_blank", "noopener,noreferrer");
+      window.location.href = enlace;
     });
   </script>
 </body>
