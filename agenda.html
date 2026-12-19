@@ -167,10 +167,12 @@
         </select>
 
         <label for="date">Fecha que prefieres</label>
-        <input id="date" type="date" required>
+        <input id="date" type="text" required
+          onfocus="this.type='date'" onblur="if (!this.value) this.type='text'">
 
         <label for="time">Hora que prefieres</label>
-        <input id="time" type="time" required>
+        <input id="time" type="text" required
+          onfocus="this.type='time'" onblur="if (!this.value) this.type='text'">
 
         <label for="name">Tu nombre</label>
         <input id="name" type="text" required>
@@ -183,6 +185,9 @@
   </main>
 
   <script>
+    const dateInput = document.getElementById("date");
+    dateInput.min = new Date().toLocaleDateString("en-CA");
+
     document.getElementById("booking").addEventListener("submit", (event) => {
       event.preventDefault();
 
