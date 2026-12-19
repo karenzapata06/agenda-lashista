@@ -127,6 +127,32 @@
       line-height: 1.5;
       text-align: center;
     }
+
+    .deposit {
+      margin: -8px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(201, 189, 216, 0.28);
+      color: #514b53;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .payment-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: normal;
+      line-height: 1.4;
+    }
+
+    .payment-check input {
+      width: auto;
+      margin-top: 2px;
+      accent-color: #756486;
+    }
   </style>
 </head>
 <body>
@@ -172,6 +198,7 @@
           <option>Depilación cejas — $10.000</option>
           <option>Epilación cejas con cera — $15.000</option>
         </select>
+        <p id="deposit" class="deposit">Abono requerido: selecciona un servicio</p>
 
         <label for="date">Fecha que prefieres</label>
         <input id="date" type="text" required
@@ -184,6 +211,15 @@
         <label for="name">Tu nombre</label>
         <input id="name" type="text" required>
 
+        <label for="payment-reference">Referencia del abono (opcional)</label>
+        <input id="payment-reference" type="text"
+          placeholder="Número de comprobante o detalle">
+
+        <label class="payment-check" for="payment-confirmed">
+          <input id="payment-confirmed" type="checkbox" required>
+          <span>Ya realicé el abono del 50% y puedo enviar el comprobante por WhatsApp.</span>
+        </label>
+
         <button type="submit">Solicitar cita por WhatsApp</button>
       </form>
 
@@ -193,7 +229,26 @@
 
   <script>
     const dateInput = document.getElementById("date");
+    const serviceSelect = document.getElementById("service");
+    const depositOutput = document.getElementById("deposit");
     dateInput.min = new Date().toLocaleDateString("en-CA");
+
+    const formatCurrency = (amount) =>
+      `$${amount.toLocaleString("es-CO", { maximumFractionDigits: 0 })}`;
+
+    serviceSelect.addEventListener("change", () => {
+      const priceMatch = serviceSelect.value.match(/\$([\d.]+)/);
+
+      if (!priceMatch) {
+        depositOutput.textContent =
+          "Abono requerido: selecciona un servicio";
+        return;
+      }
+
+      const price = Number(priceMatch[1].replaceAll(".", ""));
+      depositOutput.textContent =
+        `Abono requerido (50%): ${formatCurrency(price / 2)}`;
+    });
 
     document.getElementById("booking").addEventListener("submit", (event) => {
       event.preventDefault();
@@ -202,6 +257,8 @@
       const dateValue = document.getElementById("date").value;
       const timeValue = document.getElementById("time").value;
       const name = document.getElementById("name").value;
+      const paymentReference =
+        document.getElementById("payment-reference").value.trim();
       const [year, month, day] = dateValue.split("-");
       const date = `${day}/${month}/${year}`;
       const [hourValue, minute] = timeValue.split(":");
@@ -209,9 +266,14 @@
       const period = hour >= 12 ? "p.m." : "a.m.";
       const hour12 = hour % 12 || 12;
       const time = `${hour12}:${minute} ${period}`;
+      const priceMatch = service.match(/\$([\d.]+)/);
+      const price = Number(priceMatch[1].replaceAll(".", ""));
+      const deposit = formatCurrency(price / 2);
       const message = [
         `Hola, ATHENEA. Soy ${name} y deseo solicitar una cita.`,
         `Servicio: ${service}`,
+        `Abono del 50%: ${deposit} (confirmado por la clienta)`,
+        `Referencia del abono: ${paymentReference || "Se enviará por WhatsApp"}`,
         `Fecha: ${date}`,
         `Hora preferida: ${time}`,
         "¿Me confirman disponibilidad, por favor?"
